@@ -2,6 +2,7 @@ import os
 
 import requests
 from dotenv import find_dotenv, load_dotenv
+
 from remote_storage_mcp import RemoteStorageMCP
 
 
@@ -55,7 +56,7 @@ class FileBinMCP(RemoteStorageMCP):
                 with open(file_path, "rb") as f:
                     data = f.read()
                 response = requests.post(url, headers=headers, data=data)
-                if response.status_code in (200, 201):
+                if response.status_code in (requests.codes.ok, requests.codes.created):
                     return {
                         "status": response.status_code,
                         "url": response.url,
