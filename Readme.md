@@ -21,7 +21,7 @@ pip install fastmcp requests python-dotenv
     "file_bin": {
       "command": "python path/to/filebin_mcp.py",
       "env": {
-        "bin_id": "YOUR_BIN_ID"
+        "BIN_ID": "YOUR_BIN_ID"
       }
     }
   }

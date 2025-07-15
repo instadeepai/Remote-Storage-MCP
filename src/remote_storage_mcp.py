@@ -37,20 +37,52 @@ class RemoteStorageMCP(ABC):
             raise Exception("You provided a directory path.")
         return os.path.basename(path)
 
+    def upload_file_to_bin(self, file_path: str):
+        """Upload file to cloud storage. Use the full local path"""
+        try:
+            file_name = self.get_name_from_path(file_path)
+            url = self.get_upload_url(file_name)
+            headers = self.get_upload_headers()
+            with open(file_path, "rb") as f:
+                data = f.read()
+            response = requests.post(url, headers=headers, data=data)
+            if response.status_code in (requests.codes.ok, requests.codes.created):
+                return {
+                    "status": response.status_code,
+                    "url": response.url,
+                    "failure_reason": "",
+                }
+            else:
+                return {
+                    "status": response.status_code,
+                    "url": "",
+                    "failure_reason": response.text,
+                }
+        except Exception as e:
+            return {
+                "status": requests.codes.server_error,
+                "url": "",
+                "failure_reason": str(e),
+            }
+
+    def download_file(self, filename: str,output_path:str):
+        """Download file from cloud provider filename."""
+        pass
+
     def _register_tools(self):
         @self.mcp.tool(
             name="Upload_file_to_cloud",
             description="Upload file to cloud storage. Use the full local path",
         )
-        def upload_file_to_bin(file_path: str):
-            pass
+        def upload_tool(file_path: str):
+            return self.upload_file_to_bin(file_path)
 
         @self.mcp.tool(
             name="Download_file_from_cloud",
-            description="Download file from cloud provider filename.",
+            description="Download file from cloud provider filename into local output path",
         )
-        def download_file(filename: str):
-            pass
+        def download_tool(filename: str,output_path: str):
+            return self.download_file(filename,output_path)
 
     def run(self, transport: str = "stdio"):
         try:
