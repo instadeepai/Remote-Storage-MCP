@@ -13,7 +13,6 @@ class FileBinMCP(RemoteStorageMCP):
         self.file_bin_url = "https://filebin.net"
 
         super().__init__(name="FileBin")
-        self._register_tools()
 
     @staticmethod
     def get_name_from_path(path):

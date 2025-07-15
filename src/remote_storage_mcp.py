@@ -43,31 +43,7 @@ class RemoteStorageMCP(ABC):
             description="Upload file to cloud storage. Use the full local path",
         )
         def upload_file_to_bin(file_path: str):
-            try:
-                file_name = self.get_name_from_path(file_path)
-                url = self.get_upload_url(file_name)
-                headers = self.get_upload_headers()
-                with open(file_path, "rb") as f:
-                    data = f.read()
-                response = requests.post(url, headers=headers, data=data)
-                if response.status_code in (200, 201):
-                    return {
-                        "status": response.status_code,
-                        "url": response.url,
-                        "failure_reason": "",
-                    }
-                else:
-                    return {
-                        "status": response.status_code,
-                        "url": "",
-                        "failure_reason": response.text,
-                    }
-            except Exception as e:
-                return {
-                    "status": -1,
-                    "url": "",
-                    "failure_reason": str(e),
-                }
+            pass
 
         @self.mcp.tool(
             name="Download_file_from_cloud",
