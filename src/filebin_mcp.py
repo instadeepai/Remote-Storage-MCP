@@ -58,21 +58,29 @@ class FileBinMCP(RemoteStorageMCP):
             }
     def download_file(self, filename: str, output_path: str):
         """Download file from cloud provider filename. Use the full local path for output path"""
-        session = requests.Session()
-        url = self.get_download_url(filename)
-        response = session.head(url=url, allow_redirects=True)
-        final_url = response.url
-        file_response = session.get(final_url)
-        file_response.raise_for_status()
+        try:
+            session = requests.Session()
+            url = self.get_download_url(filename)
+            response = session.head(url=url, allow_redirects=True)
+            final_url = response.url
+            file_response = session.get(final_url)
+            file_response.raise_for_status()
 
-        with open(output_path, "wb") as f:
-            f.write(file_response.content)
+            with open(output_path, "wb") as f:
+                f.write(file_response.content)
 
-        return {
-            "status": file_response.status_code,
-            "output_path": output_path,
-            "failure_reason": "",
-        }
+            return {
+                "status": file_response.status_code,
+                "output_path": output_path,
+                "failure_reason": "",
+            }
+
+        except Exception as e:
+            return {
+                "status": requests.codes.server_error,
+                "output_path": "",
+                "failure_reason": f"Unexpected error: {str(e)}",
+            }
 
 
 if __name__ == "__main__":
