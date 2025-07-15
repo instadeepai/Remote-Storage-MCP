@@ -37,33 +37,8 @@ class RemoteStorageMCP(ABC):
             raise Exception("You provided a directory path.")
         return os.path.basename(path)
 
-    def upload_file_to_bin(self, file_path: str):
-        """Upload file to cloud storage. Use the full local path"""
-        try:
-            file_name = self.get_name_from_path(file_path)
-            url = self.get_upload_url(file_name)
-            headers = self.get_upload_headers()
-            with open(file_path, "rb") as f:
-                data = f.read()
-            response = requests.post(url, headers=headers, data=data)
-            if response.status_code in (requests.codes.ok, requests.codes.created):
-                return {
-                    "status": response.status_code,
-                    "url": response.url,
-                    "failure_reason": "",
-                }
-            else:
-                return {
-                    "status": response.status_code,
-                    "url": "",
-                    "failure_reason": response.text,
-                }
-        except Exception as e:
-            return {
-                "status": requests.codes.server_error,
-                "url": "",
-                "failure_reason": str(e),
-            }
+    def upload_file(self, file_path: str):
+        pass
 
     def download_file(self, filename: str,output_path:str):
         """Download file from cloud provider filename."""
@@ -75,7 +50,7 @@ class RemoteStorageMCP(ABC):
             description="Upload file to cloud storage. Use the full local path",
         )
         def upload_tool(file_path: str):
-            return self.upload_file_to_bin(file_path)
+            return self.upload_file(file_path)
 
         @self.mcp.tool(
             name="Download_file_from_cloud",
