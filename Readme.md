@@ -6,13 +6,28 @@
 sharing and transfer through filebin.net. It provides a simple interface for uploading and downloading files
 via natural language commands, making file sharing accessible directly from your AI assistant.
 
-**How to use FileBin MCP**
+## Installation
+Make sure you have Python 3.10+, then install the required dependencies:
 
-1. Set up your filebin.net bin ID (you can create one at https://filebin.net/)
-2. Configure your environment variables with your bin ID
-3. Install the required dependencies (FastMCP, requests, python-dotenv)
-4. Connect your MCP client to the FileBin MCP server
-5. Start uploading and downloading files through natural language commands
+```bash
+pip install fastmcp requests python-dotenv
+```
+## Configuration
+1. Create a new bin at https://filebin.net. You'll be redirected to a unique bin ID.
+2. Add your FileBin MCP server in your MCP client config:
+```json
+{
+  "mcpServers": {
+    "file_bin": {
+      "command": "python path/to/filebin_mcp.py",
+      "env": {
+        "bin_id": "YOUR_BIN_ID"
+      }
+    }
+  }
+}
+```
+3. Start uploading and downloading files through natural language commands
 
 ## Features & Use Cases
 
@@ -34,6 +49,29 @@ via natural language commands, making file sharing accessible directly from your
 -   **Environment-Based Configuration** Easy setup using environment variables for bin management
 -   **FastMCP Framework** Built on FastMCP for reliable and efficient MCP communication
 -   **Error Handling** Comprehensive error reporting for failed uploads or downloads
+
+## Tools
+
+FileBin MCP provides the following tools:
+
+### Upload_file_to_bin
+Uploads a file to your filebin.net bin.
+
+- **Parameters:**
+  - `file_path`: Path to the file you want to upload (local file path)
+- **Returns:**
+  - `status`: HTTP status code
+  - `url`: The upload URL used
+  - `failure_reason`: Error message if upload fails (empty on success)
+
+### Download_file from cloud
+Download file from cloud provider filename. Use the full local path for output path.
+
+- **Parameters:**
+  - `filename`: Name of the file to download from the bin
+  - `output_path`: Full local path where the downloaded file will be saved
+- **Returns:**
+  - Success message or exception
 
 ## FAQ
 
