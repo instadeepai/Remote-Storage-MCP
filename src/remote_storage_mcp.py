@@ -5,30 +5,31 @@ import traceback
 from abc import ABC, abstractmethod
 
 import requests
+from dotenv import find_dotenv, load_dotenv
 from fastmcp import FastMCP
 
 
 class RemoteStorageMCP(ABC):
     def __init__(self, name="RemoteStorage"):
+        load_dotenv(find_dotenv())
         self.logger = logging.getLogger(f"remote_storage_{name.lower()}")
         self.logger.setLevel(logging.INFO)
-
+        self.base_url = os.getenv("BASE_URL")
         self.mcp = FastMCP(name)
         self._register_tools()
 
     @abstractmethod
     def get_upload_url(self, filename):
-        pass
+        raise NotImplementedError("get_upload_url is not implemented")
 
-    @abstractmethod
-    def get_download_url(self, filename):
-        pass
 
     def get_upload_headers(self):
-        return {}
+        raise NotImplementedError("get_upload_headers is not implemented")
 
-    def get_download_headers(self):
-        return {}
+    @abstractmethod
+    def get_upload_payload(self, file_path: str):
+        raise NotImplementedError("get_upload_payload is not implemented")
+
 
     @staticmethod
     def get_name_from_path(path):
@@ -37,12 +38,39 @@ class RemoteStorageMCP(ABC):
             raise Exception("You provided a directory path.")
         return os.path.basename(path)
 
-    def upload_file(self, file_path: str):
-        pass
+    @abstractmethod
+    def get_url_from_response(self, response):
+        raise NotImplementedError("get_url_from_response is not implemented")
 
-    def download_file(self, filename: str,output_path:str):
-        """Download file from cloud provider filename."""
-        pass
+    def upload_file(self, file_path: str,):
+        """Upload file to cloud storage. Use the full local path"""
+        try:
+            file_name = self.get_name_from_path(file_path)
+            url = self.get_upload_url(file_name)
+            headers = self.get_upload_headers()
+
+            payload = self.get_upload_payload(file_path)
+
+            response = requests.post(url, headers=headers, **payload)
+
+            if response.status_code in (requests.codes.ok, requests.codes.created):
+                return {
+                    "status": response.status_code,
+                    "url": self.get_url_from_response(response),
+                    "failure_reason": "",
+                }
+            else:
+                return {
+                    "status": response.status_code,
+                    "url": "",
+                    "failure_reason": self.base_url,
+                }
+        except Exception as e:
+            return {
+                "status": requests.codes.server_error,
+                "url": "",
+                "failure_reason": str(e),
+            }
 
     def _register_tools(self):
         @self.mcp.tool(
@@ -52,12 +80,6 @@ class RemoteStorageMCP(ABC):
         def upload_tool(file_path: str):
             return self.upload_file(file_path)
 
-        @self.mcp.tool(
-            name="Download_file_from_cloud",
-            description="Download file from cloud provider filename into local output path",
-        )
-        def download_tool(filename: str,output_path: str):
-            return self.download_file(filename,output_path)
 
     def run(self, transport: str = "stdio"):
         try:
