@@ -19,10 +19,6 @@ class DeepCBStorageMCP(RemoteStorageMCP):
     def get_upload_url(self, filename):
         return self.upload_endpoint
 
-    def get_download_url(self, filename):
-        # Download not implemented for DeepCB
-        pass
-
     def get_upload_headers(self):
         return {
             "accept": "text/plain",
