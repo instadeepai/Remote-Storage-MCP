@@ -24,6 +24,8 @@ class DeepCBStorageMCP(RemoteStorageMCP):
             "accept": "text/plain",
             "x-deeppcb-api-key": self.api_key,
         }
+    def get_download_url(self, filename):
+        pass
 
     def upload_file(self, file_path: str):
         """Upload file to cloud storage. Use the full local path"""
