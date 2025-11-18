@@ -1,7 +1,5 @@
 import os
 
-import requests
-
 from remote_storage_mcp import RemoteStorageMCP
 
 
@@ -10,7 +8,8 @@ class FileBinMCP(RemoteStorageMCP):
         super().__init__(name="FileBin")
 
     def get_upload_url(self, filename):
-        return f"{self.base_url}/{os.getenv('BIN_ID')}/{filename}"
+
+        return os.path.join(self.base_url, os.getenv('BIN_ID'), filename)
 
     def get_upload_headers(self):
         return {

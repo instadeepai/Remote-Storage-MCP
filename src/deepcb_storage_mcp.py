@@ -1,7 +1,5 @@
 import os
 
-import requests
-
 from remote_storage_mcp import RemoteStorageMCP
 
 
@@ -12,7 +10,7 @@ class DeepCBStorageMCP(RemoteStorageMCP):
 
 
     def get_upload_url(self, filename):
-        return self.base_url+"/files/uploads/board-file"
+        return os.path.join(self.base_url, "files/uploads/board-file")
 
     def get_upload_headers(self):
         return {
