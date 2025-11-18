@@ -25,7 +25,8 @@ pip install fastmcp requests python-dotenv
     "file_bin": {
       "command": "python path/to/filebin_mcp.py",
       "env": {
-        "BIN_ID": "YOUR_BIN_ID"
+        "BIN_ID": "YOUR_BIN_ID",
+        "BASE_URL": "https://filebin.net"
       }
     }
   }
@@ -42,7 +43,7 @@ pip install fastmcp requests python-dotenv
       "command": "python path/to/deepcb_storage_mcp.py",
       "env": {
         "API_KEY": "YOUR_DEEPPCB_API_KEY",
-        "SWAGGER_URL": "https://api.deeppcb.ai/v1"
+        "BASE_URL": "https://api.deeppcb.ai/v1"
       }
     }
   }
