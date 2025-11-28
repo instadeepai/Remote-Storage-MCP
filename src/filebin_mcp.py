@@ -19,6 +19,8 @@ class FileBinMCP(RemoteStorageMCP):
     def get_upload_payload(self, file_path: str):
         with open(file_path, "rb") as f:
             return {"data":f.read()}
+
+            
     def get_url_from_response(self, response):
         return response.url
 
@@ -26,3 +28,6 @@ class FileBinMCP(RemoteStorageMCP):
 if __name__ == "__main__":
     mymcp = FileBinMCP()
     mymcp.run("stdio")
+
+
+
