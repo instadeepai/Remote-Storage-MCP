@@ -39,8 +39,8 @@ pip install fastmcp requests python-dotenv
 ```json
 {
   "mcpServers": {
-    "DeepPCB_storage": {
-      "command": "python path/to/DeepPCB_storage_mcp.py",
+    "deeppcb_storage": {
+      "command": "python path/to/deeppcb_storage_mcp.py",
       "env": {
         "API_KEY": "YOUR_DEEPPCB_API_KEY",
         "BASE_URL": "https://api.deeppcb.ai/v1"
