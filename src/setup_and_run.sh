@@ -12,20 +12,20 @@ for arg in "$@"; do
         --filebin)
             SERVICE="filebin"
             ;;
-        --deepcb)
-            SERVICE="deepcb"
+        --deeppcb)
+            SERVICE="deeppcb"
             ;;
         *)
-            echo "Usage: $0 [--setup] [--filebin|--deepcb]"
+            echo "Usage: $0 [--setup] [--filebin|--deeppcb]"
             echo "  --setup           Install dependencies before running"
             echo "  --filebin         Run FileBin MCP (default)"
-            echo "  --deepcb          Run DeepCB Storage MCP"
+            echo "  --deeppcb          Run deeppcb Storage MCP"
             echo ""
             echo "Examples:"
             echo "  $0                          # Run filebin (default)"
             echo "  $0 --setup                  # Install deps and run filebin"
-            echo "  $0 --deepcb                 # Run deepcb"
-            echo "  $0 --setup --deepcb         # Install deps and run deepcb"
+            echo "  $0 --deeppcb                 # Run deeppcb"
+            echo "  $0 --setup --deeppcb         # Install deps and run deeppcb"
             exit 1
             ;;
     esac
@@ -82,6 +82,6 @@ fi
 echo "Starting $SERVICE MCP..."
 if [ "$SERVICE" = "filebin" ]; then
     python3 filebin_mcp.py
-elif [ "$SERVICE" = "deepcb" ]; then
-    python3 deepcb_storage_mcp.py
+elif [ "$SERVICE" = "deeppcb" ]; then
+    python3 deeppcb_storage_mcp.py
 fi

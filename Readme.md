@@ -6,7 +6,7 @@
 
 Currently supported storage providers:
 - **FileBin** - filebin.net for anonymous file sharing
-- **DeepCB Storage** - DeepPCB API for board or constraints file uploads
+- **DeepPCB Storage** - DeepPCB API for board or constraints file uploads
 
 ## Installation
 Make sure you have Python 3.10+, then install the required dependencies:
@@ -33,14 +33,14 @@ pip install fastmcp requests python-dotenv
 }
 ```
 
-### Option 2: DeepCB Storage
+### Option 2: DeepPCB Storage
 1. Get your DeepPCB API key from the DeepPCB platform
-2. Add your DeepCB MCP server in your MCP client config:
+2. Add your DeepPCB MCP server in your MCP client config:
 ```json
 {
   "mcpServers": {
-    "deepcb_storage": {
-      "command": "python path/to/deepcb_storage_mcp.py",
+    "DeepPCB_storage": {
+      "command": "python path/to/DeepPCB_storage_mcp.py",
       "env": {
         "API_KEY": "YOUR_DEEPPCB_API_KEY",
         "BASE_URL": "https://api.deeppcb.ai/v1"
@@ -103,14 +103,14 @@ Download file from cloud provider. Use the full local path for output path.
 
 **Q: Which storage provider should I use?** A:
 - Use **FileBin** for general file sharing, anonymous uploads, and when you need download capabilities
-- Use **DeepCB Storage** for uploading board or constraints files to the DeepPCB platform
+- Use **DeepPCB Storage** for uploading board or constraints files to the DeepPCB platform
 
 **Q: Do I need to create a filebin account?** A: No, filebin.net allows anonymous bin creation. Simply visit
 https://filebin.net/ to create a new bin and get your bin ID.
 
 **Q: How long do files stay in the bin?** A: For FileBin, files have a retention period which is a week when
-developing this MCP. Check filebin.net's terms of service for specific retention policies. For DeepCB Storage,
+developing this MCP. Check filebin.net's terms of service for specific retention policies. For DeepPCB Storage,
 the signed URLs expire in 24 hours.
 
 **Q: Can I share files with others?** A: Yes! For FileBin, files can be accessed by anyone with the bin ID
-and filename. For DeepCB Storage, you'll receive a signed URL that can be shared (valid for 24 hours).
+and filename. For DeepPCB Storage, you'll receive a signed URL that can be shared (valid for 24 hours).

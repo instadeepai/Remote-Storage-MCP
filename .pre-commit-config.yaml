@@ -11,3 +11,21 @@ repos:
     hooks:
     - id: isort
       args: ["--profile", "black", "--filter-files"]
+
+-   repo: https://github.com/Lucas-C/pre-commit-hooks
+    rev: v1.5.5
+    hooks:
+      - id: insert-license
+        name: "License inserter"
+        files: .*py$
+        args:
+          - --license-filepath=docs/license_header.txt
+          - --comment-style=#
+
+-   repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: v9.18.0
+    hooks:
+      - id: commitlint
+        name: "Commit linter"
+        stages: [ commit-msg ]
+        additional_dependencies: [ '@commitlint/config-conventional' ]
