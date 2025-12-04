@@ -28,4 +28,5 @@ repos:
       - id: commitlint
         name: "Commit linter"
         stages: [ commit-msg ]
+        language_version: "22.11.0"
         additional_dependencies: [ '@commitlint/config-conventional' ]

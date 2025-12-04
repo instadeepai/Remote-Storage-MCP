@@ -99,6 +99,10 @@ Download file from cloud provider. Use the full local path for output path.
 
 **Note:** Download functionality is currently only available for FileBin storage.
 
+## Contributing
+
+Please read our [contributing docs](docs/CONTRIBUTING.md) for details on how to submit pull requests, our Contributor License Agreement and community guidelines.
+
 ## FAQ
 
 **Q: Which storage provider should I use?** A:
