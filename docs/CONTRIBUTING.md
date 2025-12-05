@@ -31,13 +31,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Alternatively, you can use the setup script which handles Python and pip installation:
-
-```bash
-cd src
-./setup_and_run.sh --setup
-```
-
 ## Installing Pre-Commit Hooks
 
 Install the pre-commit hooks:

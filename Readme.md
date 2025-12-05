@@ -12,28 +12,12 @@ Currently supported storage providers:
 Make sure you have Python 3.10+, then install the required dependencies:
 
 ```bash
-pip install fastmcp requests python-dotenv
+pip install -r requirements.txt
 ```
+
 ## Configuration
 
-### Option 1: FileBin Storage
-1. Create a new bin at https://filebin.net. You'll be redirected to a unique bin ID.
-2. Add your FileBin MCP server in your MCP client config:
-```json
-{
-  "mcpServers": {
-    "file_bin": {
-      "command": "python path/to/filebin_mcp.py",
-      "env": {
-        "BIN_ID": "YOUR_BIN_ID",
-        "BASE_URL": "https://filebin.net"
-      }
-    }
-  }
-}
-```
-
-### Option 2: DeepPCB Storage
+### Option 1: DeepPCB Storage
 1. Get your DeepPCB API key from the DeepPCB platform
 2. Add your DeepPCB MCP server in your MCP client config:
 ```json
@@ -50,8 +34,22 @@ pip install fastmcp requests python-dotenv
 }
 ```
 
-3. Start uploading and downloading files through natural language commands
-
+### Option 2: FileBin Storage
+1. Create a new bin at https://filebin.net. You'll be redirected to a unique bin ID.
+2. Add your FileBin MCP server in your MCP client config:
+```json
+{
+  "mcpServers": {
+    "file_bin": {
+      "command": "python path/to/filebin_mcp.py",
+      "env": {
+        "BIN_ID": "YOUR_BIN_ID",
+        "BASE_URL": "https://filebin.net"
+      }
+    }
+  }
+}
+```
 ## Features & Use Cases
 
 ### Seamless File Upload

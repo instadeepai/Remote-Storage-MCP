@@ -27,7 +27,7 @@ class RemoteStorageMCP(ABC):
     def __init__(self, name="RemoteStorage"):
         load_dotenv(find_dotenv())
         self.logger = logging.getLogger(f"remote_storage_{name.lower()}")
-        self.logger.setLevel(logging.INFO)
+        logging.basicConfig(level=logging.INFO,format="%(asctime)s - %(levelname)s - %(message)s",datefmt="%Y-%m-%d %H:%M:%S")
         self.base_url = os.getenv("BASE_URL")
         self.mcp = FastMCP(name)
         self._register_tools()
