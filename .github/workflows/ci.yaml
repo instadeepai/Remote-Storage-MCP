@@ -1,4 +1,4 @@
-name: pre-commit
+name: pre-commit + commitlint
 
 on:
   pull_request:
@@ -12,10 +12,12 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # required so commitlint can see all commits
 
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v4
 
       - name: Install pre-commit
         run: |
@@ -25,3 +27,30 @@ jobs:
 
       - name: Run pre-commit
         run: pre-commit run --all-files
+
+  commitlint:
+    name: Lint PR Title & Commit Messages
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Needed to get full commit history
+
+      - name: Install commitlint
+        run: |
+          npm install --global @commitlint/config-conventional @commitlint/cli
+
+      # Lint PR title
+      - name: Lint PR Title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "$PR_TITLE" | commitlint
+
+      # Lint commit messages in the PR
+      - name: Lint Commit Messages
+        run: |
+          commitlint --from=${{ github.event.pull_request.base.sha }} --to=HEAD
