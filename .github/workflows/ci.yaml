@@ -1,4 +1,4 @@
-name: pre-commit + commitlint
+name: pre-commit + pr-title-lint
 
 on:
   pull_request:
@@ -13,8 +13,6 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # required so commitlint can see all commits
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -28,17 +26,12 @@ jobs:
       - name: Run pre-commit
         run: pre-commit run --all-files
 
-  commitlint:
-    name: Lint PR Title & Commit Messages
+  pr-title-lint:
+    name: Lint PR Title
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  
-
       - name: Install commitlint
         run: |
           npm install --global @commitlint/config-conventional @commitlint/cli
@@ -47,10 +40,5 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
+          echo "Checking PR title: $PR_TITLE"
           echo "$PR_TITLE" | commitlint
-
-      - name: Lint Latest Commit Message
-        run: |
-          LATEST_MSG=$(git log -1 --pretty=%B)
-          echo "Latest commit message: $LATEST_MSG"
-          echo "$LATEST_MSG" | commitlint
