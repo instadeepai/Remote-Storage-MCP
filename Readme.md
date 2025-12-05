@@ -5,8 +5,8 @@
 **What is Remote Storage MCP?** Remote Storage MCP is a Model Context Protocol (MCP) integration that enables seamless file sharing and transfer through multiple cloud storage providers. It provides a simple interface for uploading and downloading files via natural language commands, making file sharing accessible directly from your AI assistant.
 
 Currently supported storage providers:
-- **FileBin** - filebin.net for anonymous file sharing
 - **DeepPCB Storage** - DeepPCB API for board or constraints file uploads
+- **FileBin** - filebin.net for anonymous file sharing
 
 ## Installation
 Make sure you have Python 3.10+, then install the required dependencies:
@@ -60,11 +60,6 @@ pip install -r requirements.txt
     directories
 -   **Binary File Support** Full support for binary files with proper content-type handling
 
-### Easy File Download
-
--   **Download by Filename** Retrieve files from your bin using just the filename
--   **Direct Content Access** Get file contents directly without needing to manage URLs or authentication
-
 ### Simple Integration
 
 -   **Environment-Based Configuration** Easy setup using environment variables for storage management
@@ -84,19 +79,6 @@ Uploads a file to your configured cloud storage provider.
   - `status`: HTTP status code
   - `url`: The uploaded file URL
   - `failure_reason`: Error message if upload fails (empty on success)
-
-### Download_file_from_cloud
-Download file from cloud provider. Use the full local path for output path.
-
-- **Parameters:**
-  - `filename`: Name of the file to download from storage
-  - `output_path`: Full local path where the downloaded file will be saved
-- **Returns:**
-  - `status`: HTTP status code
-  - `output_path`: Path where file was saved
-  - `failure_reason`: Error message if download fails (empty on success)
-
-**Note:** Download functionality is currently only available for FileBin storage.
 
 ## Contributing
 
