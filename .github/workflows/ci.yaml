@@ -1,7 +1,8 @@
-name: pre-commit
+name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, edited]
   push:
     branches: ["*"]
 
@@ -12,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v4
 
       - name: Install pre-commit
         run: |
@@ -25,3 +26,22 @@ jobs:
 
       - name: Run pre-commit
         run: pre-commit run --all-files
+
+  pr-title-lint:
+    name: Lint PR Title
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install commitlint
+        run: |
+          npm install --global @commitlint/config-conventional @commitlint/cli
+
+      - name: Lint PR Title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Checking PR title: $PR_TITLE"
+          echo "$PR_TITLE" | commitlint

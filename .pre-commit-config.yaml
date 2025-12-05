@@ -11,3 +11,13 @@ repos:
     hooks:
     - id: isort
       args: ["--profile", "black", "--filter-files"]
+
+-   repo: https://github.com/Lucas-C/pre-commit-hooks
+    rev: v1.5.5
+    hooks:
+      - id: insert-license
+        name: "License inserter"
+        files: .*py$
+        args:
+          - --license-filepath=docs/license_header.txt
+          - --comment-style=#
