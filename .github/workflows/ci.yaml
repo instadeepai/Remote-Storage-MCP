@@ -32,6 +32,9 @@ jobs:
     if: github.event_name == 'pull_request'
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Install commitlint
         run: |
           npm install --global @commitlint/config-conventional @commitlint/cli
