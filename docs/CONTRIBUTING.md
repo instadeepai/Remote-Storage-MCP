@@ -51,7 +51,7 @@ pre-commit run --all-files
 
 We name our feature and bugfix branches as follows - `feat/[BRANCH-NAME]`, `fix/[BRANCH-NAME]`. Please ensure `[BRANCH-NAME]` is hyphen delimited.
 
-### Commit Messages
+### PR naming
 
 We follow the conventional commits [standard](https://www.conventionalcommits.org/en/v1.0.0/).
 
