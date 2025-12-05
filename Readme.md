@@ -50,6 +50,7 @@ pip install -r requirements.txt
   }
 }
 ```
+
 ## Features & Use Cases
 
 ### Seamless File Upload
