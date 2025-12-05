@@ -29,7 +29,6 @@ jobs:
   pr-title-lint:
     name: Lint PR Title
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
 
     steps:
       - name: Checkout code
