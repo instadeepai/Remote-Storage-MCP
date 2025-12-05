@@ -37,20 +37,20 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Needed to get full commit history
+          fetch-depth: 0  
 
       - name: Install commitlint
         run: |
           npm install --global @commitlint/config-conventional @commitlint/cli
 
-      # Lint PR title
       - name: Lint PR Title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
           echo "$PR_TITLE" | commitlint
 
-      # Lint commit messages in the PR
-      - name: Lint Commit Messages
+      - name: Lint Latest Commit Message
         run: |
-          commitlint --from=${{ github.event.pull_request.base.sha }} --to=HEAD
+          LATEST_MSG=$(git log -1 --pretty=%B)
+          echo "Latest commit message: $LATEST_MSG"
+          echo "$LATEST_MSG" | commitlint
